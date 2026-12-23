@@ -1,4 +1,8 @@
-const QUIZ_TYPES = [
+const STORAGE_QUIZZES_KEY = "quizmaster_quizzes_v1";
+const STORAGE_USERS_KEY = "quizmaster_users_v1";
+const STORAGE_ATTEMPTS_KEY = "quizmaster_attempts_v1";
+
+const DEFAULT_QUIZ_TYPES = [
   {
     id: "cpp-basics",
     title: "1. Basics of C++",
@@ -623,6 +627,62 @@ const QUIZ_TYPES = [
 
 const QUIZ_DURATION_SECONDS = 300;
 
+function getQuizTypes() {
+  try {
+    const raw = localStorage.getItem(STORAGE_QUIZZES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return DEFAULT_QUIZ_TYPES;
+}
+
+function getUsers() {
+  try {
+    const raw = localStorage.getItem(STORAGE_USERS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return [];
+}
+
+function saveUsers(users) {
+  localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+}
+
+function getAttempts() {
+  try {
+    const raw = localStorage.getItem(STORAGE_ATTEMPTS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return [];
+}
+
+function saveAttempt(attempt) {
+  try {
+    const attempts = getAttempts();
+    attempts.unshift(attempt);
+    localStorage.setItem(STORAGE_ATTEMPTS_KEY, JSON.stringify(attempts));
+    return attempts;
+  } catch {
+    return [attempt];
+  }
+}
+
+const initialQuizzes = getQuizTypes();
+
 function createInitialQuestionsState(questions) {
   return questions.map(() => ({
     attempts: 0,
@@ -639,11 +699,11 @@ function createInitialQuestionsState(questions) {
 const state = {
   name: "",
   rollNo: "",
-  selectedQuiz: QUIZ_TYPES[0],
+  selectedQuiz: initialQuizzes[0],
   currentIndex: 0,
   remainingSeconds: QUIZ_DURATION_SECONDS,
   timerId: null,
-  questions: createInitialQuestionsState(QUIZ_TYPES[0].questions),
+  questions: createInitialQuestionsState(initialQuizzes[0].questions),
 };
 
 // Screens
@@ -657,6 +717,8 @@ const startForm = document.getElementById("start-form");
 const studentNameInput = document.getElementById("student-name");
 const rollNoInput = document.getElementById("roll-no");
 const formError = document.getElementById("form-error");
+const requestStatus = document.getElementById("request-status");
+const requestAccessBtn = document.getElementById("request-access-btn");
 const catStudentTag = document.getElementById("cat-student-tag");
 const quizTypeGrid = document.getElementById("quiz-type-grid");
 const backToLoginBtn = document.getElementById("back-to-login-btn");
@@ -738,10 +800,11 @@ function showScreen(screen) {
 }
 
 function renderQuizTypeSelector() {
+  const quizzes = getQuizTypes();
   catStudentTag.textContent = `Welcome, ${state.name} (${state.rollNo})`;
   quizTypeGrid.innerHTML = "";
 
-  QUIZ_TYPES.forEach((quiz) => {
+  quizzes.forEach((quiz) => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "quiz-type-card";
@@ -1111,13 +1174,13 @@ function finishQuiz() {
       score += 1;
     } else if (qState.skipped || !qState.finalized) {
       skippedCount += 1;
-    } else if (!qState.retriedCorrect) {
+    } else {
       wrongCount += 1;
     }
   });
 
   const points = score * 10;
-  const percentage = Math.round((score / total) * 100);
+  const percentage = total === 0 ? 0 : Math.round((score / total) * 100);
 
   summaryHeading.textContent =
     percentage >= 70 ? "Congratulations!" : percentage >= 40 ? "Good Effort!" : "Keep Practicing!";
@@ -1146,20 +1209,29 @@ function finishQuiz() {
   statWrong.textContent = String(wrongCount).padStart(2, "0");
   statSkipped.textContent = String(skippedCount).padStart(2, "0");
 
-  const peers = [
-    { name: "Emili Williamson", pct: 80, bg: "#ddd6fe" },
-    { name: "Kelin Harward", pct: 70, bg: "#fed7aa" },
-    { name: "James Haydon", pct: 70, bg: "#bbf7d0" },
-    { name: "Jessica Taylor", pct: 60, bg: "#bfdbfe" },
-    { name: `${state.name} (You)`, pct: percentage, bg: "#fbcfe8", isUser: true },
-  ].sort((a, b) => b.pct - a.pct);
+  const currentAttemptId = `${Date.now()}-${Math.random().toString(16).slice(2, 6)}`;
+  const allAttempts = saveAttempt({
+    id: currentAttemptId,
+    name: state.name,
+    rollNo: state.rollNo,
+    quizId: state.selectedQuiz.id,
+    quizTitle: state.selectedQuiz.title,
+    pct: percentage,
+    points,
+  });
+
+  const avatarColors = ["#ddd6fe", "#fed7aa", "#bbf7d0", "#bfdbfe", "#fbcfe8"];
+  const quizAttempts = allAttempts
+    .filter((a) => a.quizId === state.selectedQuiz.id)
+    .sort((a, b) => b.pct - a.pct);
 
   standingsList.innerHTML = "";
-  peers.forEach((p, idx) => {
+  quizAttempts.forEach((p, idx) => {
+    const isCurrent = p.id === currentAttemptId;
     const li = document.createElement("li");
     li.className = "standing-row";
     if (idx === 0) li.classList.add("is-top");
-    if (p.isUser) li.classList.add("is-user");
+    if (isCurrent) li.classList.add("is-user");
 
     const rankSpan = document.createElement("span");
     rankSpan.className = "rank-num";
@@ -1170,7 +1242,7 @@ function finishQuiz() {
 
     const avatar = document.createElement("div");
     avatar.className = "avatar-badge";
-    avatar.style.background = p.bg;
+    avatar.style.background = avatarColors[idx % avatarColors.length];
     avatar.textContent = p.name.charAt(0).toUpperCase();
     if (idx === 0) {
       const crown = document.createElement("span");
@@ -1182,15 +1254,13 @@ function finishQuiz() {
     const info = document.createElement("div");
     const nameDiv = document.createElement("div");
     nameDiv.className = "player-name";
-    nameDiv.textContent = p.name;
+    nameDiv.textContent = isCurrent ? `${p.name} (You)` : p.name;
     info.appendChild(nameDiv);
 
-    if (idx === 0) {
-      const subDiv = document.createElement("div");
-      subDiv.className = "player-sub";
-      subDiv.textContent = `Won 🪙 ${Math.max(50, p.pct)}`;
-      info.appendChild(subDiv);
-    }
+    const subDiv = document.createElement("div");
+    subDiv.className = "player-sub";
+    subDiv.textContent = `${p.rollNo} • +${p.points} pts`;
+    info.appendChild(subDiv);
 
     playerDiv.appendChild(avatar);
     playerDiv.appendChild(info);
@@ -1272,16 +1342,92 @@ startForm.addEventListener("submit", (e) => {
   const name = studentNameInput.value.trim();
   const rollNo = rollNoInput.value.trim();
 
+  requestStatus.classList.add("hidden");
   if (!name || !rollNo) {
-    formError.textContent = "Please enter both your Student Name and Registration Number.";
+    formError.textContent = "Please enter both your Student Name and User ID / Registration Number.";
     formError.classList.remove("hidden");
     return;
   }
 
+  const users = getUsers();
+  const matchedPending = users.find(
+    (u) =>
+      u.status === "pending" &&
+      (u.rollNo.toLowerCase() === rollNo.toLowerCase() ||
+        u.name.toLowerCase() === name.toLowerCase())
+  );
+  if (matchedPending) {
+    formError.textContent =
+      "Your access request is still pending admin approval. Approve it in the Admin Portal first.";
+    formError.classList.remove("hidden");
+    return;
+  }
+
+  const approvedUsers = users.filter((u) => u.status === "approved");
+  if (approvedUsers.length > 0) {
+    const matchedApproved = approvedUsers.find(
+      (u) =>
+        u.userId.toLowerCase() === rollNo.toLowerCase() ||
+        u.rollNo.toLowerCase() === rollNo.toLowerCase()
+    );
+    if (!matchedApproved) {
+      formError.textContent =
+        "User ID / Registration Number not approved yet. Click 'Request Access' or ask an admin to generate your ID.";
+      formError.classList.remove("hidden");
+      return;
+    }
+    state.name = matchedApproved.name;
+    state.rollNo = matchedApproved.userId;
+  } else {
+    state.name = name;
+    state.rollNo = rollNo;
+  }
+
   formError.classList.add("hidden");
-  state.name = name;
-  state.rollNo = rollNo;
   renderQuizTypeSelector();
+});
+
+requestAccessBtn.addEventListener("click", () => {
+  const name = studentNameInput.value.trim();
+  const rollNo = rollNoInput.value.trim();
+
+  formError.classList.add("hidden");
+  if (!name || !rollNo) {
+    formError.textContent = "Enter your Name and Registration Number first to request access.";
+    formError.classList.remove("hidden");
+    return;
+  }
+
+  const users = getUsers();
+  const existing = users.find(
+    (u) =>
+      u.rollNo.toLowerCase() === rollNo.toLowerCase() ||
+      (u.userId && u.userId.toLowerCase() === rollNo.toLowerCase())
+  );
+
+  if (existing) {
+    if (existing.status === "approved") {
+      requestStatus.textContent = `You are already approved! Your User ID is ${existing.userId}. Click Continue.`;
+      requestStatus.classList.remove("hidden");
+    } else {
+      requestStatus.textContent = "Your request is already pending in the Admin Portal.";
+      requestStatus.classList.remove("hidden");
+    }
+    return;
+  }
+
+  users.unshift({
+    id: `${Date.now()}-${Math.random().toString(16).slice(2, 6)}`,
+    name,
+    rollNo,
+    userId: null,
+    status: "pending",
+    createdAt: new Date().toISOString(),
+  });
+  saveUsers(users);
+  requestStatus.textContent =
+    "Access request submitted! Approve it in the Admin Portal, then click Continue.";
+  requestStatus.classList.remove("hidden");
 });
 
 backToLoginBtn.addEventListener("click", () => {
