@@ -178,6 +178,9 @@ const adminLoginScreen = document.getElementById("admin-login-screen");
 const adminDashboard = document.getElementById("admin-dashboard");
 const adminLoginForm = document.getElementById("admin-login-form");
 const adminPasscodeInput = document.getElementById("admin-passcode");
+const togglePasscodeBtn = document.getElementById("toggle-passcode-btn");
+const eyeIconOpen = document.getElementById("eye-icon-open");
+const eyeIconClosed = document.getElementById("eye-icon-closed");
 const adminLoginError = document.getElementById("admin-login-error");
 const adminLogoutBtn = document.getElementById("admin-logout-btn");
 
@@ -432,6 +435,15 @@ function renderAdminDashboard() {
 }
 
 // Event Listeners
+togglePasscodeBtn.addEventListener("click", () => {
+  const isHidden = adminPasscodeInput.type === "password";
+  adminPasscodeInput.type = isHidden ? "text" : "password";
+  eyeIconOpen.classList.toggle("hidden", isHidden);
+  eyeIconClosed.classList.toggle("hidden", !isHidden);
+  togglePasscodeBtn.setAttribute("aria-pressed", String(isHidden));
+  togglePasscodeBtn.setAttribute("aria-label", isHidden ? "Hide passcode" : "Show passcode");
+});
+
 adminLoginForm.addEventListener("submit", (e) => {
   e.preventDefault();
   if (adminPasscodeInput.value.trim() !== ADMIN_PASSCODE) {

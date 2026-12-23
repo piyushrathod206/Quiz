@@ -1165,13 +1165,16 @@ function finishQuiz() {
   const questions = state.selectedQuiz.questions;
   const topics = state.selectedQuiz.topics;
   const total = questions.length;
-  let score = 0;
+  let firstTryCount = 0;
+  let retriedCount = 0;
   let wrongCount = 0;
   let skippedCount = 0;
 
   state.questions.forEach((qState) => {
     if (qState.isCorrectFirstTry) {
-      score += 1;
+      firstTryCount += 1;
+    } else if (qState.retriedCorrect) {
+      retriedCount += 1;
     } else if (qState.skipped || !qState.finalized) {
       skippedCount += 1;
     } else {
@@ -1179,12 +1182,13 @@ function finishQuiz() {
     }
   });
 
-  const points = score * 10;
-  const percentage = total === 0 ? 0 : Math.round((score / total) * 100);
+  const correctCount = firstTryCount + retriedCount;
+  const points = firstTryCount * 10 + retriedCount * 5;
+  const percentage = total === 0 ? 0 : Math.round((correctCount / total) * 100);
 
   summaryHeading.textContent =
     percentage >= 70 ? "Congratulations!" : percentage >= 40 ? "Good Effort!" : "Keep Practicing!";
-  summaryPoints.textContent = `You've scored +${points} points (${score}/${total} first-try correct)`;
+  summaryPoints.textContent = `You've scored +${points} points (${correctCount}/${total} correct)`;
   summaryStudent.textContent = `${state.name} • ${state.selectedQuiz.title}`;
 
   summaryPct.textContent = `${percentage}%`;
@@ -1205,7 +1209,7 @@ function finishQuiz() {
   );
 
   statTotal.textContent = String(total).padStart(2, "0");
-  statCorrect.textContent = String(score).padStart(2, "0");
+  statCorrect.textContent = String(correctCount).padStart(2, "0");
   statWrong.textContent = String(wrongCount).padStart(2, "0");
   statSkipped.textContent = String(skippedCount).padStart(2, "0");
 
