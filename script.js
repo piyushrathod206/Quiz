@@ -990,6 +990,8 @@ function renderOrbitNodes() {
       } else {
         btn.classList.add("answered-bad");
       }
+    } else if (qState.wrongChoices.length > 0) {
+      btn.classList.add("answered-bad");
     }
 
     if (qState.markedForReview) {
@@ -1175,10 +1177,10 @@ function finishQuiz() {
       firstTryCount += 1;
     } else if (qState.retriedCorrect) {
       retriedCount += 1;
-    } else if (qState.skipped || !qState.finalized) {
-      skippedCount += 1;
-    } else {
+    } else if (qState.wrongChoices.length > 0 && !qState.skipped) {
       wrongCount += 1;
+    } else {
+      skippedCount += 1;
     }
   });
 
@@ -1282,7 +1284,9 @@ function finishQuiz() {
   reviewList.innerHTML = "";
   questions.forEach((item, idx) => {
     const qState = state.questions[idx];
-    const isUnanswered = qState.skipped || !qState.finalized;
+    const isCorrect = qState.isCorrectFirstTry || qState.retriedCorrect;
+    const hasWrongAttempt = qState.wrongChoices.length > 0 && !qState.skipped && !isCorrect;
+    const isSkipped = !isCorrect && !hasWrongAttempt;
 
     const li = document.createElement("li");
     li.className = "review-card-item";
@@ -1295,7 +1299,7 @@ function finishQuiz() {
     meta.className = "review-q-meta";
 
     const status = document.createElement("span");
-    if (isUnanswered) {
+    if (isSkipped) {
       status.className = "badge-skip";
       status.textContent = "Skipped";
     } else if (qState.isCorrectFirstTry) {
@@ -1309,8 +1313,9 @@ function finishQuiz() {
       status.textContent = "Wrong";
     }
 
+    const lastAttempt = qState.selected || qState.wrongChoices[qState.wrongChoices.length - 1];
     const yours = document.createElement("span");
-    yours.textContent = isUnanswered ? "No answer selected" : `Your answer: ${qState.selected}`;
+    yours.textContent = isSkipped ? "No answer selected" : `Your answer: ${lastAttempt}`;
 
     meta.appendChild(status);
     meta.appendChild(yours);
