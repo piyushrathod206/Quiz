@@ -1,120 +1,630 @@
-const QUIZ_DATA = [
+const QUIZ_TYPES = [
   {
-    topic: "syntax",
-    question: "Which language is used for this project?",
-    options: [
-      { key: "A", text: "Python" },
-      { key: "B", text: "C++" },
-      { key: "C", text: "Java" },
-      { key: "D", text: "HTML" },
+    id: "cpp-basics",
+    title: "1. Basics of C++",
+    icon: "⚙️",
+    description: "C++ program structure, headers, I/O streams, data types, and operators.",
+    topics: {
+      top: { key: "syntax", label: "📘 Syntax" },
+      left: { key: "io", label: "⌨️ I/O" },
+      right: { key: "types", label: "📦 Types" },
+      bottom: { key: "ops", label: "➕ Ops" },
+    },
+    questions: [
+      {
+        topic: "syntax",
+        question: "Which language is used for this project?",
+        options: [
+          { key: "A", text: "Python" },
+          { key: "B", text: "C++" },
+          { key: "C", text: "Java" },
+          { key: "D", text: "HTML" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "syntax",
+        question: "Which symbol ends a C++ statement?",
+        options: [
+          { key: "A", text: "." },
+          { key: "B", text: "," },
+          { key: "C", text: ";" },
+          { key: "D", text: ":" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "syntax",
+        question: "Which function is the starting point of C++?",
+        options: [
+          { key: "A", text: "start()" },
+          { key: "B", text: "main()" },
+          { key: "C", text: "run()" },
+          { key: "D", text: "begin()" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "io",
+        question: "Which header file is used for input and output?",
+        options: [
+          { key: "A", text: "iostream" },
+          { key: "B", text: "math" },
+          { key: "C", text: "string" },
+          { key: "D", text: "stdio" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "types",
+        question: "Which data type stores whole numbers?",
+        options: [
+          { key: "A", text: "float" },
+          { key: "B", text: "char" },
+          { key: "C", text: "int" },
+          { key: "D", text: "string" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "ops",
+        question: "Which operator is used for addition?",
+        options: [
+          { key: "A", text: "+" },
+          { key: "B", text: "-" },
+          { key: "C", text: "*" },
+          { key: "D", text: "/" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "io",
+        question: "Which object is used to display output?",
+        options: [
+          { key: "A", text: "cin" },
+          { key: "B", text: "cout" },
+          { key: "C", text: "int" },
+          { key: "D", text: "main" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "io",
+        question: "Which object is used to read input from the keyboard?",
+        options: [
+          { key: "A", text: "cout" },
+          { key: "B", text: "cerr" },
+          { key: "C", text: "cin" },
+          { key: "D", text: "clog" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "types",
+        question: "Which data type stores a single character like 'A'?",
+        options: [
+          { key: "A", text: "char" },
+          { key: "B", text: "int" },
+          { key: "C", text: "double" },
+          { key: "D", text: "bool" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "ops",
+        question: "Which symbol is used for single-line comments in C++?",
+        options: [
+          { key: "A", text: "#" },
+          { key: "B", text: "//" },
+          { key: "C", text: "<!--" },
+          { key: "D", text: "**" },
+        ],
+        correct: "B",
+      },
     ],
-    correct: "B",
   },
   {
-    topic: "syntax",
-    question: "Which symbol ends a C++ statement?",
-    options: [
-      { key: "A", text: "." },
-      { key: "B", text: "," },
-      { key: "C", text: ";" },
-      { key: "D", text: ":" },
+    id: "cpp-conditionals",
+    title: "2. Conditional Statements & Fundamentals of C++",
+    icon: "🔀",
+    description: "if, else-if, switch-case, relational & logical operators, and boolean fundamentals.",
+    topics: {
+      top: { key: "if", label: "🔀 if/else" },
+      left: { key: "rel", label: "⚖️ Compare" },
+      right: { key: "logic", label: "🧠 Logic" },
+      bottom: { key: "switch", label: "🎛️ switch" },
+    },
+    questions: [
+      {
+        topic: "if",
+        question: "Which statement is used for decision making in C++?",
+        options: [
+          { key: "A", text: "if" },
+          { key: "B", text: "cout" },
+          { key: "C", text: "return" },
+          { key: "D", text: "include" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "rel",
+        question: "Which operator checks if two values are equal?",
+        options: [
+          { key: "A", text: "=" },
+          { key: "B", text: "==" },
+          { key: "C", text: "!=" },
+          { key: "D", text: "<>" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "logic",
+        question: "Which logical operator represents AND in C++?",
+        options: [
+          { key: "A", text: "||" },
+          { key: "B", text: "!" },
+          { key: "C", text: "&&" },
+          { key: "D", text: "&" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "logic",
+        question: "Which logical operator represents OR in C++?",
+        options: [
+          { key: "A", text: "||" },
+          { key: "B", text: "&&" },
+          { key: "C", text: "!!" },
+          { key: "D", text: "//" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "switch",
+        question: "Which statement exits a switch case block?",
+        options: [
+          { key: "A", text: "exit" },
+          { key: "B", text: "stop" },
+          { key: "C", text: "break" },
+          { key: "D", text: "continue" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "switch",
+        question: "Which label runs in a switch when no case matches?",
+        options: [
+          { key: "A", text: "else" },
+          { key: "B", text: "default" },
+          { key: "C", text: "fallback" },
+          { key: "D", text: "other" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "if",
+        question: "Which operator is the ternary conditional operator in C++?",
+        options: [
+          { key: "A", text: "? :" },
+          { key: "B", text: "::" },
+          { key: "C", text: "->" },
+          { key: "D", text: "??" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "rel",
+        question: "Which operator checks 'not equal to' in C++?",
+        options: [
+          { key: "A", text: "<>" },
+          { key: "B", text: "~=" },
+          { key: "C", text: "!=" },
+          { key: "D", text: "==" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "if",
+        question: "What data type stores true or false values in C++?",
+        options: [
+          { key: "A", text: "bit" },
+          { key: "B", text: "bool" },
+          { key: "C", text: "flag" },
+          { key: "D", text: "char" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "logic",
+        question: "What does !(true) evaluate to in C++?",
+        options: [
+          { key: "A", text: "true" },
+          { key: "B", text: "1" },
+          { key: "C", text: "false" },
+          { key: "D", text: "error" },
+        ],
+        correct: "C",
+      },
     ],
-    correct: "C",
   },
   {
-    topic: "syntax",
-    question: "Which function is the starting point of C++?",
-    options: [
-      { key: "A", text: "start()" },
-      { key: "B", text: "main()" },
-      { key: "C", text: "run()" },
-      { key: "D", text: "begin()" },
+    id: "cpp-loops-arrays",
+    title: "3. Looping Statements & Use of Array",
+    icon: "🔁",
+    description: "for, while, do-while loops, loop control, and 1D/2D array indexing.",
+    topics: {
+      top: { key: "for", label: "🔁 for/while" },
+      left: { key: "dowhile", label: "🔂 do-while" },
+      right: { key: "arrays", label: "📊 Arrays" },
+      bottom: { key: "ctrl", label: "⏭️ Control" },
+    },
+    questions: [
+      {
+        topic: "dowhile",
+        question: "Which loop executes at least once?",
+        options: [
+          { key: "A", text: "for" },
+          { key: "B", text: "while" },
+          { key: "C", text: "do-while" },
+          { key: "D", text: "if" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "arrays",
+        question: "What is the index of the first element in a C++ array?",
+        options: [
+          { key: "A", text: "0" },
+          { key: "B", text: "1" },
+          { key: "C", text: "-1" },
+          { key: "D", text: "Depends on type" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "for",
+        question: "How many parts are in a standard for(...) header?",
+        options: [
+          { key: "A", text: "2" },
+          { key: "B", text: "3" },
+          { key: "C", text: "4" },
+          { key: "D", text: "1" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "ctrl",
+        question: "Which keyword skips the current iteration and jumps to the next?",
+        options: [
+          { key: "A", text: "break" },
+          { key: "B", text: "skip" },
+          { key: "C", text: "continue" },
+          { key: "D", text: "return" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "arrays",
+        question: "How do you declare an integer array of size 5 in C++?",
+        options: [
+          { key: "A", text: "int arr(5);" },
+          { key: "B", text: "int arr[5];" },
+          { key: "C", text: "array<int> arr(5);" },
+          { key: "D", text: "int[5] arr;" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "arrays",
+        question: "What is the last valid index of int a[10]?",
+        options: [
+          { key: "A", text: "10" },
+          { key: "B", text: "8" },
+          { key: "C", text: "9" },
+          { key: "D", text: "11" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "for",
+        question: "Which loop checks the condition BEFORE the first iteration?",
+        options: [
+          { key: "A", text: "do-while" },
+          { key: "B", text: "while" },
+          { key: "C", text: "repeat-until" },
+          { key: "D", text: "switch" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "ctrl",
+        question: "Which keyword terminates a loop completely?",
+        options: [
+          { key: "A", text: "continue" },
+          { key: "B", text: "stop" },
+          { key: "C", text: "break" },
+          { key: "D", text: "goto" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "arrays",
+        question: "How do you access row 1, column 2 in a 2D array matrix?",
+        options: [
+          { key: "A", text: "matrix[1,2]" },
+          { key: "B", text: "matrix[1][2]" },
+          { key: "C", text: "matrix(1)(2)" },
+          { key: "D", text: "matrix{1}{2}" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "for",
+        question: "Which loop is best when the exact number of iterations is known?",
+        options: [
+          { key: "A", text: "for" },
+          { key: "B", text: "do-while" },
+          { key: "C", text: "if" },
+          { key: "D", text: "switch" },
+        ],
+        correct: "A",
+      },
     ],
-    correct: "B",
   },
   {
-    topic: "types",
-    question: "Which header file is used for input and output?",
-    options: [
-      { key: "A", text: "iostream" },
-      { key: "B", text: "math" },
-      { key: "C", text: "string" },
-      { key: "D", text: "stdio" },
+    id: "cpp-strings",
+    title: "4. String",
+    icon: "🔤",
+    description: "std::string, C-style char arrays, length(), concatenation, and getline().",
+    topics: {
+      top: { key: "header", label: "📄 Header" },
+      left: { key: "methods", label: "🛠️ Methods" },
+      right: { key: "io", label: "⌨️ Input" },
+      bottom: { key: "cstr", label: "🔡 C-String" },
+    },
+    questions: [
+      {
+        topic: "header",
+        question: "Which header file provides the std::string class in C++?",
+        options: [
+          { key: "A", text: "<iostream>" },
+          { key: "B", text: "<string>" },
+          { key: "C", text: "<text>" },
+          { key: "D", text: "<str>" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "io",
+        question: "Which function reads a full line of text including spaces?",
+        options: [
+          { key: "A", text: "cin >>" },
+          { key: "B", text: "getline(cin, str)" },
+          { key: "C", text: "readLine()" },
+          { key: "D", text: "scanf()" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "methods",
+        question: "Which method returns the number of characters in a std::string?",
+        options: [
+          { key: "A", text: "count()" },
+          { key: "B", text: "length()" },
+          { key: "C", text: "strlen()" },
+          { key: "D", text: "chars()" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "methods",
+        question: "Which operator joins (concatenates) two std::string objects?",
+        options: [
+          { key: "A", text: "&" },
+          { key: "B", text: "." },
+          { key: "C", text: "+" },
+          { key: "D", text: "*" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "cstr",
+        question: "Which character marks the end of a C-style string?",
+        options: [
+          { key: "A", text: "'\\n'" },
+          { key: "B", text: "'\\0'" },
+          { key: "C", text: "'\\t'" },
+          { key: "D", text: "'EOF'" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "methods",
+        question: "How do you access the first character of string s = \"Code\"?",
+        options: [
+          { key: "A", text: "s[0]" },
+          { key: "B", text: "s[1]" },
+          { key: "C", text: "s.first()" },
+          { key: "D", text: "s(0)" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "methods",
+        question: "Which method checks if a std::string has zero characters?",
+        options: [
+          { key: "A", text: "isNull()" },
+          { key: "B", text: "empty()" },
+          { key: "C", text: "blank()" },
+          { key: "D", text: "zero()" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "methods",
+        question: "Which method extracts part of a std::string?",
+        options: [
+          { key: "A", text: "slice()" },
+          { key: "B", text: "substr()" },
+          { key: "C", text: "part()" },
+          { key: "D", text: "cut()" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "cstr",
+        question: "Which header provides toupper() for converting characters?",
+        options: [
+          { key: "A", text: "<cctype>" },
+          { key: "B", text: "<cmath>" },
+          { key: "C", text: "<ctime>" },
+          { key: "D", text: "<cstdlib>" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "methods",
+        question: "Which method searches for a substring inside a std::string?",
+        options: [
+          { key: "A", text: "search()" },
+          { key: "B", text: "find()" },
+          { key: "C", text: "locate()" },
+          { key: "D", text: "indexOf()" },
+        ],
+        correct: "B",
+      },
     ],
-    correct: "A",
   },
   {
-    topic: "types",
-    question: "Which data type stores whole numbers?",
-    options: [
-      { key: "A", text: "float" },
-      { key: "B", text: "char" },
-      { key: "C", text: "int" },
-      { key: "D", text: "string" },
+    id: "cpp-functions",
+    title: "5. Functions",
+    icon: "🧩",
+    description: "Function declarations, return types, pass-by-value/reference, and overloading.",
+    topics: {
+      top: { key: "decl", label: "📝 Syntax" },
+      left: { key: "params", label: "📥 Params" },
+      right: { key: "ret", label: "📤 Return" },
+      bottom: { key: "adv", label: "⚡ Advanced" },
+    },
+    questions: [
+      {
+        topic: "ret",
+        question: "Which return type means a function does not return a value?",
+        options: [
+          { key: "A", text: "null" },
+          { key: "B", text: "empty" },
+          { key: "C", text: "void" },
+          { key: "D", text: "none" },
+        ],
+        correct: "C",
+      },
+      {
+        topic: "ret",
+        question: "Which keyword sends a value back from a function?",
+        options: [
+          { key: "A", text: "send" },
+          { key: "B", text: "return" },
+          { key: "C", text: "output" },
+          { key: "D", text: "yield" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "params",
+        question: "Which symbol is used in a parameter to pass by reference?",
+        options: [
+          { key: "A", text: "*" },
+          { key: "B", text: "&" },
+          { key: "C", text: "@" },
+          { key: "D", text: "#" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "decl",
+        question: "What is a function declaration without a body called?",
+        options: [
+          { key: "A", text: "Function prototype" },
+          { key: "B", text: "Function loop" },
+          { key: "C", text: "Function object" },
+          { key: "D", text: "Function macro" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "adv",
+        question: "What is having multiple functions with the same name but different parameters?",
+        options: [
+          { key: "A", text: "Overriding" },
+          { key: "B", text: "Overloading" },
+          { key: "C", text: "Recursion" },
+          { key: "D", text: "Encapsulation" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "adv",
+        question: "What is a function that calls itself called?",
+        options: [
+          { key: "A", text: "Inline function" },
+          { key: "B", text: "Recursive function" },
+          { key: "C", text: "Friend function" },
+          { key: "D", text: "Virtual function" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "params",
+        question: "By default, how are arguments passed to functions in C++?",
+        options: [
+          { key: "A", text: "Pass by reference" },
+          { key: "B", text: "Pass by value" },
+          { key: "C", text: "Pass by pointer" },
+          { key: "D", text: "Pass by name" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "decl",
+        question: "Which keyword suggests the compiler insert a function's code at call sites?",
+        options: [
+          { key: "A", text: "inline" },
+          { key: "B", text: "fast" },
+          { key: "C", text: "direct" },
+          { key: "D", text: "auto" },
+        ],
+        correct: "A",
+      },
+      {
+        topic: "params",
+        question: "Where can default argument values be specified in a function?",
+        options: [
+          { key: "A", text: "Leftmost parameters only" },
+          { key: "B", text: "Rightmost parameters" },
+          { key: "C", text: "Inside the return statement" },
+          { key: "D", text: "Only in main()" },
+        ],
+        correct: "B",
+      },
+      {
+        topic: "ret",
+        question: "What does return 0; in main() typically indicate?",
+        options: [
+          { key: "A", text: "Runtime error" },
+          { key: "B", text: "Successful execution" },
+          { key: "C", text: "Infinite loop" },
+          { key: "D", text: "Memory leak" },
+        ],
+        correct: "B",
+      },
     ],
-    correct: "C",
-  },
-  {
-    topic: "types",
-    question: "Which operator is used for addition?",
-    options: [
-      { key: "A", text: "+" },
-      { key: "B", text: "-" },
-      { key: "C", text: "*" },
-      { key: "D", text: "/" },
-    ],
-    correct: "A",
-  },
-  {
-    topic: "loops",
-    question: "Which loop executes at least once?",
-    options: [
-      { key: "A", text: "for" },
-      { key: "B", text: "while" },
-      { key: "C", text: "do-while" },
-      { key: "D", text: "if" },
-    ],
-    correct: "C",
-  },
-  {
-    topic: "oop",
-    question: "Which keyword is used to create a class?",
-    options: [
-      { key: "A", text: "function" },
-      { key: "B", text: "class" },
-      { key: "C", text: "object" },
-      { key: "D", text: "define" },
-    ],
-    correct: "B",
-  },
-  {
-    topic: "loops",
-    question: "Which statement is used for decision making?",
-    options: [
-      { key: "A", text: "if" },
-      { key: "B", text: "cout" },
-      { key: "C", text: "return" },
-      { key: "D", text: "include" },
-    ],
-    correct: "A",
-  },
-  {
-    topic: "oop",
-    question: "Which object is used to display output?",
-    options: [
-      { key: "A", text: "cin" },
-      { key: "B", text: "cout" },
-      { key: "C", text: "int" },
-      { key: "D", text: "main" },
-    ],
-    correct: "B",
   },
 ];
 
 const QUIZ_DURATION_SECONDS = 300;
 
-function createInitialQuestionsState() {
-  return QUIZ_DATA.map(() => ({
+function createInitialQuestionsState(questions) {
+  return questions.map(() => ({
     attempts: 0,
     wrongChoices: [],
     selected: null,
@@ -129,22 +639,30 @@ function createInitialQuestionsState() {
 const state = {
   name: "",
   rollNo: "",
+  selectedQuiz: QUIZ_TYPES[0],
   currentIndex: 0,
   remainingSeconds: QUIZ_DURATION_SECONDS,
   timerId: null,
-  questions: createInitialQuestionsState(),
+  questions: createInitialQuestionsState(QUIZ_TYPES[0].questions),
 };
 
-// Elements
+// Screens
 const welcomeScreen = document.getElementById("welcome-screen");
+const categoryScreen = document.getElementById("category-screen");
 const quizScreen = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
 
+// Welcome & Category Elements
 const startForm = document.getElementById("start-form");
 const studentNameInput = document.getElementById("student-name");
 const rollNoInput = document.getElementById("roll-no");
 const formError = document.getElementById("form-error");
+const catStudentTag = document.getElementById("cat-student-tag");
+const quizTypeGrid = document.getElementById("quiz-type-grid");
+const backToLoginBtn = document.getElementById("back-to-login-btn");
 
+// Arena Elements
+const arenaQuizTitle = document.getElementById("arena-quiz-title");
 const studentChip = document.getElementById("student-chip");
 const timerPill = document.getElementById("timer-pill");
 const timerText = document.getElementById("timer-text");
@@ -161,6 +679,11 @@ const orbitContainer = document.getElementById("orbit-container");
 const orbitNodes = document.getElementById("orbit-nodes");
 const radarShape = document.getElementById("radar-shape");
 const hubProgressPct = document.getElementById("hub-progress-pct");
+
+const arenaLblTop = document.getElementById("arena-lbl-top");
+const arenaLblLeft = document.getElementById("arena-lbl-left");
+const arenaLblRight = document.getElementById("arena-lbl-right");
+const arenaLblBottom = document.getElementById("arena-lbl-bottom");
 
 const questionBadge = document.getElementById("question-badge");
 const markReviewBtn = document.getElementById("mark-review-btn");
@@ -189,12 +712,17 @@ const summaryBar = document.getElementById("summary-bar");
 const summaryPtsPill = document.getElementById("summary-pts-pill");
 const summaryRadarShape = document.getElementById("summary-radar-shape");
 const summaryHubPct = document.getElementById("summary-hub-pct");
+const summaryLblTop = document.getElementById("summary-lbl-top");
+const summaryLblLeft = document.getElementById("summary-lbl-left");
+const summaryLblRight = document.getElementById("summary-lbl-right");
+const summaryLblBottom = document.getElementById("summary-lbl-bottom");
 const statTotal = document.getElementById("stat-total");
 const statCorrect = document.getElementById("stat-correct");
 const statWrong = document.getElementById("stat-wrong");
 const statSkipped = document.getElementById("stat-skipped");
 
 const tabButtons = document.querySelectorAll(".cosmic-tab-btn[data-tab]");
+const changeQuizBtn = document.getElementById("change-quiz-btn");
 const playAgainTab = document.getElementById("play-again-tab");
 const tabStandings = document.getElementById("tab-standings");
 const tabReview = document.getElementById("tab-review");
@@ -203,9 +731,37 @@ const reviewList = document.getElementById("review-list");
 
 function showScreen(screen) {
   welcomeScreen.classList.add("hidden");
+  categoryScreen.classList.add("hidden");
   quizScreen.classList.add("hidden");
   resultScreen.classList.add("hidden");
   screen.classList.remove("hidden");
+}
+
+function renderQuizTypeSelector() {
+  catStudentTag.textContent = `Welcome, ${state.name} (${state.rollNo})`;
+  quizTypeGrid.innerHTML = "";
+
+  QUIZ_TYPES.forEach((quiz) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "quiz-type-card";
+    card.innerHTML = `
+      <div class="qt-top">
+        <span class="qt-icon">${quiz.icon}</span>
+        <span class="qt-meta">${quiz.questions.length} Questions • 5 min</span>
+      </div>
+      <div class="qt-title">${quiz.title}</div>
+      <div class="qt-desc">${quiz.description}</div>
+      <div class="qt-cta">Start Quiz &rsaquo;</div>
+    `;
+    card.addEventListener("click", () => {
+      state.selectedQuiz = quiz;
+      startQuiz();
+    });
+    quizTypeGrid.appendChild(card);
+  });
+
+  showScreen(categoryScreen);
 }
 
 function formatTime(secs) {
@@ -242,20 +798,38 @@ function startTimer() {
   }, 1000);
 }
 
+function applyRadarLabels(topics) {
+  arenaLblTop.textContent = topics.top.label;
+  arenaLblLeft.textContent = topics.left.label;
+  arenaLblRight.textContent = topics.right.label;
+  arenaLblBottom.textContent = topics.bottom.label;
+
+  summaryLblTop.textContent = topics.top.label;
+  summaryLblLeft.textContent = topics.left.label;
+  summaryLblRight.textContent = topics.right.label;
+  summaryLblBottom.textContent = topics.bottom.label;
+}
+
 function startQuiz() {
+  const quiz = state.selectedQuiz;
   state.currentIndex = 0;
-  state.questions = createInitialQuestionsState();
+  state.questions = createInitialQuestionsState(quiz.questions);
+
+  arenaQuizTitle.textContent = quiz.title;
   studentChip.textContent = `${state.name} • ${state.rollNo}`;
+  applyRadarLabels(quiz.topics);
+
   showScreen(quizScreen);
   startTimer();
   renderAll();
 }
 
-function getTopicProgress(topic) {
+function getTopicProgress(topicKey) {
+  const questions = state.selectedQuiz.questions;
   let total = 0;
   let done = 0;
-  QUIZ_DATA.forEach((item, idx) => {
-    if (item.topic === topic) {
+  questions.forEach((item, idx) => {
+    if (item.topic === topicKey) {
       total += 1;
       const q = state.questions[idx];
       if (q.finalized && !q.skipped) {
@@ -267,6 +841,8 @@ function getTopicProgress(topic) {
 }
 
 function updateStatsAndAchievements() {
+  const questions = state.selectedQuiz.questions;
+  const topics = state.selectedQuiz.topics;
   let completed = 0;
   let score = 0;
   let streak = 0;
@@ -285,31 +861,30 @@ function updateStatsAndAchievements() {
     }
   });
 
-  const pct = Math.round((completed / QUIZ_DATA.length) * 100);
+  const pct = Math.round((completed / questions.length) * 100);
   topProgressPct.textContent = `${pct}%`;
   hubProgressPct.textContent = `${pct}%`;
   topProgressRing.style.background = `conic-gradient(#a855f7 ${pct * 3.6}deg, rgba(255,255,255,0.12) 0deg)`;
   topProgressBar.style.width = `${pct}%`;
-  progressFraction.textContent = `${completed} / ${QUIZ_DATA.length} Questions`;
+  progressFraction.textContent = `${completed} / ${questions.length} Questions`;
   pointsBadge.textContent = `+${score * 10} pts`;
 
   if (completed === 0) {
     progressSubtext.textContent = "Pick a question to start!";
   } else if (completed < 5) {
     progressSubtext.textContent = "You're doing great! 💪";
-  } else if (completed < 10) {
+  } else if (completed < questions.length) {
     progressSubtext.textContent = "More than halfway there! 🚀";
   } else {
     progressSubtext.textContent = "All questions completed! 🏆";
   }
 
-  // Radar polygon (top: syntax, right: loops, bottom: oop, left: types)
   const rMin = 14;
   const rMax = 58;
-  const sTop = rMin + getTopicProgress("syntax") * (rMax - rMin);
-  const sRight = rMin + getTopicProgress("loops") * (rMax - rMin);
-  const sBottom = rMin + getTopicProgress("oop") * (rMax - rMin);
-  const sLeft = rMin + getTopicProgress("types") * (rMax - rMin);
+  const sTop = rMin + getTopicProgress(topics.top.key) * (rMax - rMin);
+  const sRight = rMin + getTopicProgress(topics.right.key) * (rMax - rMin);
+  const sBottom = rMin + getTopicProgress(topics.bottom.key) * (rMax - rMin);
+  const sLeft = rMin + getTopicProgress(topics.left.key) * (rMax - rMin);
   radarShape.setAttribute(
     "points",
     `80,${80 - sTop} ${80 + sRight},80 80,${80 + sBottom} ${80 - sLeft},80`
@@ -318,20 +893,20 @@ function updateStatsAndAchievements() {
   achStart.classList.toggle("unlocked", completed >= 1);
   achStreak.classList.toggle("unlocked", maxStreak >= 3);
   achHalf.classList.toggle("unlocked", completed >= 5);
-  achMaster.classList.toggle("unlocked", completed === QUIZ_DATA.length);
+  achMaster.classList.toggle("unlocked", completed === questions.length);
 }
 
 function renderOrbitNodes() {
+  const questions = state.selectedQuiz.questions;
   orbitNodes.innerHTML = "";
   const size = orbitContainer.clientWidth || 340;
   const cx = size / 2;
   const cy = size / 2;
   const radius = size / 2 - 26;
 
-  QUIZ_DATA.forEach((_, idx) => {
+  questions.forEach((_, idx) => {
     const qState = state.questions[idx];
-    // Start at bottom-left-ish and go clockwise like the reference ring
-    const angle = ((idx / QUIZ_DATA.length) * Math.PI * 2) - Math.PI * 0.85;
+    const angle = (idx / questions.length) * Math.PI * 2 - Math.PI * 0.85;
     const x = cx + radius * Math.cos(angle);
     const y = cy + radius * Math.sin(angle);
 
@@ -384,8 +959,9 @@ function renderOrbitNodes() {
 }
 
 function renderActiveQuestion() {
+  const questions = state.selectedQuiz.questions;
   const idx = state.currentIndex;
-  const item = QUIZ_DATA[idx];
+  const item = questions[idx];
   const qState = state.questions[idx];
 
   questionBadge.textContent = `Question ${idx + 1}`;
@@ -455,7 +1031,7 @@ function renderActiveQuestion() {
   prevBtn.disabled = idx === 0;
   skipBtn.classList.toggle("hidden", qState.finalized);
   nextBtn.innerHTML =
-    idx === QUIZ_DATA.length - 1
+    idx === questions.length - 1
       ? `Finish <span>&rsaquo;</span>`
       : `Continue <span>&rsaquo;</span>`;
 }
@@ -469,7 +1045,7 @@ function renderAll() {
 function handleAnswer(selectedKey) {
   const idx = state.currentIndex;
   const qState = state.questions[idx];
-  const item = QUIZ_DATA[idx];
+  const item = state.selectedQuiz.questions[idx];
 
   if (qState.finalized || qState.wrongChoices.includes(selectedKey)) return;
 
@@ -496,6 +1072,7 @@ function handleAnswer(selectedKey) {
 }
 
 function skipQuestion() {
+  const questions = state.selectedQuiz.questions;
   const idx = state.currentIndex;
   const qState = state.questions[idx];
   if (qState.finalized) return;
@@ -504,7 +1081,7 @@ function skipQuestion() {
   qState.skipped = true;
   qState.selected = "Skipped";
 
-  if (idx < QUIZ_DATA.length - 1) {
+  if (idx < questions.length - 1) {
     state.currentIndex += 1;
     renderAll();
   } else {
@@ -522,7 +1099,9 @@ function ordinal(n) {
 function finishQuiz() {
   stopTimer();
 
-  const total = QUIZ_DATA.length;
+  const questions = state.selectedQuiz.questions;
+  const topics = state.selectedQuiz.topics;
+  const total = questions.length;
   let score = 0;
   let wrongCount = 0;
   let skippedCount = 0;
@@ -543,7 +1122,7 @@ function finishQuiz() {
   summaryHeading.textContent =
     percentage >= 70 ? "Congratulations!" : percentage >= 40 ? "Good Effort!" : "Keep Practicing!";
   summaryPoints.textContent = `You've scored +${points} points (${score}/${total} first-try correct)`;
-  summaryStudent.textContent = `${state.name} • ${state.rollNo}`;
+  summaryStudent.textContent = `${state.name} • ${state.selectedQuiz.title}`;
 
   summaryPct.textContent = `${percentage}%`;
   summaryHubPct.textContent = `${percentage}%`;
@@ -553,10 +1132,10 @@ function finishQuiz() {
 
   const rMin = 14;
   const rMax = 58;
-  const sTop = rMin + getTopicProgress("syntax") * (rMax - rMin);
-  const sRight = rMin + getTopicProgress("loops") * (rMax - rMin);
-  const sBottom = rMin + getTopicProgress("oop") * (rMax - rMin);
-  const sLeft = rMin + getTopicProgress("types") * (rMax - rMin);
+  const sTop = rMin + getTopicProgress(topics.top.key) * (rMax - rMin);
+  const sRight = rMin + getTopicProgress(topics.right.key) * (rMax - rMin);
+  const sBottom = rMin + getTopicProgress(topics.bottom.key) * (rMax - rMin);
+  const sLeft = rMin + getTopicProgress(topics.left.key) * (rMax - rMin);
   summaryRadarShape.setAttribute(
     "points",
     `80,${80 - sTop} ${80 + sRight},80 80,${80 + sBottom} ${80 - sLeft},80`
@@ -567,7 +1146,6 @@ function finishQuiz() {
   statWrong.textContent = String(wrongCount).padStart(2, "0");
   statSkipped.textContent = String(skippedCount).padStart(2, "0");
 
-  // Standings Leaderboard
   const peers = [
     { name: "Emili Williamson", pct: 80, bg: "#ddd6fe" },
     { name: "Kelin Harward", pct: 70, bg: "#fed7aa" },
@@ -627,9 +1205,8 @@ function finishQuiz() {
     standingsList.appendChild(li);
   });
 
-  // Review Tab
   reviewList.innerHTML = "";
-  QUIZ_DATA.forEach((item, idx) => {
+  questions.forEach((item, idx) => {
     const qState = state.questions[idx];
     const isUnanswered = qState.skipped || !qState.finalized;
 
@@ -675,7 +1252,6 @@ function finishQuiz() {
     reviewList.appendChild(li);
   });
 
-  // Default to Standings tab
   switchSummaryTab("standings");
   showScreen(resultScreen);
 }
@@ -705,7 +1281,11 @@ startForm.addEventListener("submit", (e) => {
   formError.classList.add("hidden");
   state.name = name;
   state.rollNo = rollNo;
-  startQuiz();
+  renderQuizTypeSelector();
+});
+
+backToLoginBtn.addEventListener("click", () => {
+  showScreen(welcomeScreen);
 });
 
 markReviewBtn.addEventListener("click", () => {
@@ -724,7 +1304,7 @@ prevBtn.addEventListener("click", () => {
 skipBtn.addEventListener("click", skipQuestion);
 
 nextBtn.addEventListener("click", () => {
-  if (state.currentIndex < QUIZ_DATA.length - 1) {
+  if (state.currentIndex < state.selectedQuiz.questions.length - 1) {
     state.currentIndex += 1;
     renderAll();
   } else {
@@ -736,12 +1316,17 @@ finishQuizBtn.addEventListener("click", finishQuiz);
 
 exitQuizBtn.addEventListener("click", () => {
   stopTimer();
-  showScreen(welcomeScreen);
+  renderQuizTypeSelector();
 });
 
 homeBtn.addEventListener("click", () => {
   stopTimer();
-  showScreen(welcomeScreen);
+  renderQuizTypeSelector();
+});
+
+changeQuizBtn.addEventListener("click", () => {
+  stopTimer();
+  renderQuizTypeSelector();
 });
 
 tabButtons.forEach((btn) => {
@@ -767,7 +1352,7 @@ document.addEventListener("keydown", (e) => {
     handleAnswer(key);
   } else if (e.key === "Enter" && qState.finalized) {
     e.preventDefault();
-    if (state.currentIndex < QUIZ_DATA.length - 1) {
+    if (state.currentIndex < state.selectedQuiz.questions.length - 1) {
       state.currentIndex += 1;
       renderAll();
     } else {

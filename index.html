@@ -52,9 +52,28 @@
         </div>
 
         <button type="submit" class="btn-glow btn-full">
-          Start Quiz <span>&rsaquo;</span>
+          Continue <span>&rsaquo;</span>
         </button>
       </form>
+    </div>
+  </section>
+
+  <!-- 1.5 Quiz Type Selection Screen -->
+  <section id="category-screen" class="cosmic-bg screen-center hidden">
+    <div class="category-shell">
+      <div class="category-header">
+        <span class="pill-tag" id="cat-student-tag">Welcome!</span>
+        <h1>Choose Your Quiz Type</h1>
+        <p class="cosmic-muted">Select a subject below to begin your 10-question assessment.</p>
+      </div>
+
+      <div id="quiz-type-grid" class="quiz-type-grid"></div>
+
+      <div class="category-footer">
+        <button id="back-to-login-btn" type="button" class="btn-glass">
+          &lsaquo; Change Student
+        </button>
+      </div>
     </div>
   </section>
 
@@ -64,7 +83,7 @@
       <!-- Top Bar -->
       <header class="arena-topbar">
         <div class="term-title">
-          <span class="term-label">C++ Fundamentals</span>
+          <span id="arena-quiz-title" class="term-label">C++ Fundamentals</span>
           <span id="student-chip" class="student-chip"></span>
         </div>
         <div class="arena-top-right">
@@ -108,10 +127,10 @@
           <!-- Central Radar Hub -->
           <div class="radar-hub">
             <div class="radar-labels">
-              <span class="radar-lbl lbl-top">📘 Syntax</span>
-              <span class="radar-lbl lbl-left">📖 Types</span>
-              <span class="radar-lbl lbl-right">🔁 Loops</span>
-              <span class="radar-lbl lbl-bottom">🧩 OOP</span>
+              <span id="arena-lbl-top" class="radar-lbl lbl-top">📘 Syntax</span>
+              <span id="arena-lbl-left" class="radar-lbl lbl-left">📖 Types</span>
+              <span id="arena-lbl-right" class="radar-lbl lbl-right">🔁 Loops</span>
+              <span id="arena-lbl-bottom" class="radar-lbl lbl-bottom">🧩 OOP</span>
             </div>
 
             <svg class="radar-svg" viewBox="0 0 160 160" aria-hidden="true">
@@ -243,10 +262,10 @@
         <div class="summary-radar-box">
           <div class="radar-hub summary-radar-hub">
             <div class="radar-labels">
-              <span class="radar-lbl lbl-top">📘 Syntax</span>
-              <span class="radar-lbl lbl-left">📖 Types</span>
-              <span class="radar-lbl lbl-right">🔁 Loops</span>
-              <span class="radar-lbl lbl-bottom">🧩 OOP</span>
+              <span id="summary-lbl-top" class="radar-lbl lbl-top">📘 Syntax</span>
+              <span id="summary-lbl-left" class="radar-lbl lbl-left">📖 Types</span>
+              <span id="summary-lbl-right" class="radar-lbl lbl-right">🔁 Loops</span>
+              <span id="summary-lbl-bottom" class="radar-lbl lbl-bottom">🧩 OOP</span>
             </div>
 
             <svg class="radar-svg" viewBox="0 0 160 160" aria-hidden="true">
@@ -293,9 +312,14 @@
           <button type="button" class="cosmic-tab-btn" data-tab="review" role="tab" aria-selected="false">
             Answer Summary
           </button>
-          <button type="button" id="play-again-tab" class="btn-glow btn-sm">
-            Play again &rsaquo;
-          </button>
+          <div class="summary-tab-actions">
+            <button type="button" id="change-quiz-btn" class="btn-glass btn-sm">
+              Change Quiz
+            </button>
+            <button type="button" id="play-again-tab" class="btn-glow btn-sm">
+              Play again &rsaquo;
+            </button>
+          </div>
         </div>
 
         <!-- Tab 1: Standings -->

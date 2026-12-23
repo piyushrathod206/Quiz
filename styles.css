@@ -219,6 +219,121 @@ button {
   width: 100%;
 }
 
+/* Quiz Type Selection Screen */
+.category-shell {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.category-header {
+  text-align: center;
+}
+
+.category-header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 10px 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.quiz-type-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 580px) {
+  .quiz-type-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quiz-type-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.quiz-type-card {
+  background: var(--cosmic-card);
+  border: 1px solid var(--cosmic-border);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: left;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 28px rgba(9, 4, 28, 0.35);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quiz-type-card:hover {
+  transform: translateY(-3px);
+  border-color: #c084fc;
+  box-shadow: 0 16px 34px rgba(124, 58, 237, 0.35);
+}
+
+.qt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qt-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(168, 85, 247, 0.28));
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.qt-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e9d5ff;
+  background: rgba(139, 92, 246, 0.25);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.qt-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.qt-desc {
+  font-size: 0.86rem;
+  color: var(--text-lavender);
+  line-height: 1.4;
+}
+
+.qt-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #d8b4fe;
+}
+
+.category-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.summary-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
 /* Arena Shell (Image 1 Layout) */
 .arena-shell {
   max-width: 720px;
