@@ -1,5 +1,6 @@
 const QUIZ_DATA = [
   {
+    topic: "syntax",
     question: "Which language is used for this project?",
     options: [
       { key: "A", text: "Python" },
@@ -10,6 +11,7 @@ const QUIZ_DATA = [
     correct: "B",
   },
   {
+    topic: "syntax",
     question: "Which symbol ends a C++ statement?",
     options: [
       { key: "A", text: "." },
@@ -20,6 +22,7 @@ const QUIZ_DATA = [
     correct: "C",
   },
   {
+    topic: "syntax",
     question: "Which function is the starting point of C++?",
     options: [
       { key: "A", text: "start()" },
@@ -30,6 +33,7 @@ const QUIZ_DATA = [
     correct: "B",
   },
   {
+    topic: "types",
     question: "Which header file is used for input and output?",
     options: [
       { key: "A", text: "iostream" },
@@ -40,6 +44,7 @@ const QUIZ_DATA = [
     correct: "A",
   },
   {
+    topic: "types",
     question: "Which data type stores whole numbers?",
     options: [
       { key: "A", text: "float" },
@@ -50,6 +55,7 @@ const QUIZ_DATA = [
     correct: "C",
   },
   {
+    topic: "types",
     question: "Which operator is used for addition?",
     options: [
       { key: "A", text: "+" },
@@ -60,6 +66,7 @@ const QUIZ_DATA = [
     correct: "A",
   },
   {
+    topic: "loops",
     question: "Which loop executes at least once?",
     options: [
       { key: "A", text: "for" },
@@ -70,6 +77,7 @@ const QUIZ_DATA = [
     correct: "C",
   },
   {
+    topic: "oop",
     question: "Which keyword is used to create a class?",
     options: [
       { key: "A", text: "function" },
@@ -80,6 +88,7 @@ const QUIZ_DATA = [
     correct: "B",
   },
   {
+    topic: "loops",
     question: "Which statement is used for decision making?",
     options: [
       { key: "A", text: "if" },
@@ -90,6 +99,7 @@ const QUIZ_DATA = [
     correct: "A",
   },
   {
+    topic: "oop",
     question: "Which object is used to display output?",
     options: [
       { key: "A", text: "cin" },
@@ -101,7 +111,7 @@ const QUIZ_DATA = [
   },
 ];
 
-const QUIZ_DURATION_SECONDS = 300; // 5 minutes
+const QUIZ_DURATION_SECONDS = 300;
 
 function createInitialQuestionsState() {
   return QUIZ_DATA.map(() => ({
@@ -125,22 +135,34 @@ const state = {
   questions: createInitialQuestionsState(),
 };
 
-// DOM elements
+// Elements
 const welcomeScreen = document.getElementById("welcome-screen");
 const quizScreen = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
-
-const navStudentPill = document.getElementById("nav-student-pill");
-const exitQuizBtn = document.getElementById("exit-quiz-btn");
 
 const startForm = document.getElementById("start-form");
 const studentNameInput = document.getElementById("student-name");
 const rollNoInput = document.getElementById("roll-no");
 const formError = document.getElementById("form-error");
 
-const timerDisplay = document.getElementById("timer-display");
+const studentChip = document.getElementById("student-chip");
+const timerPill = document.getElementById("timer-pill");
 const timerText = document.getElementById("timer-text");
-const questionCounter = document.getElementById("question-counter");
+const exitQuizBtn = document.getElementById("exit-quiz-btn");
+
+const topProgressRing = document.getElementById("top-progress-ring");
+const topProgressPct = document.getElementById("top-progress-pct");
+const progressFraction = document.getElementById("progress-fraction");
+const progressSubtext = document.getElementById("progress-subtext");
+const topProgressBar = document.getElementById("top-progress-bar");
+const pointsBadge = document.getElementById("points-badge");
+
+const orbitContainer = document.getElementById("orbit-container");
+const orbitNodes = document.getElementById("orbit-nodes");
+const radarShape = document.getElementById("radar-shape");
+const hubProgressPct = document.getElementById("hub-progress-pct");
+
+const questionBadge = document.getElementById("question-badge");
 const markReviewBtn = document.getElementById("mark-review-btn");
 const questionText = document.getElementById("question-text");
 const optionsList = document.getElementById("options-list");
@@ -149,24 +171,35 @@ const feedbackBanner = document.getElementById("feedback-banner");
 const prevBtn = document.getElementById("prev-btn");
 const skipBtn = document.getElementById("skip-btn");
 const nextBtn = document.getElementById("next-btn");
-
-const navigatorGrid = document.getElementById("navigator-grid");
-const answeredCountText = document.getElementById("answered-count-text");
-const progressFill = document.getElementById("progress-fill");
 const finishQuizBtn = document.getElementById("finish-quiz-btn");
 
-const scoreRing = document.getElementById("score-ring");
-const resultPercentage = document.getElementById("result-percentage");
-const resultStudentLine = document.getElementById("result-student-line");
+const achStart = document.getElementById("ach-start");
+const achStreak = document.getElementById("ach-streak");
+const achHalf = document.getElementById("ach-half");
+const achMaster = document.getElementById("ach-master");
+
+// Summary Elements
+const homeBtn = document.getElementById("home-btn");
+const summaryHeading = document.getElementById("summary-heading");
+const summaryPoints = document.getElementById("summary-points");
+const summaryStudent = document.getElementById("summary-student");
+const summaryRing = document.getElementById("summary-ring");
+const summaryPct = document.getElementById("summary-pct");
+const summaryBar = document.getElementById("summary-bar");
+const summaryPtsPill = document.getElementById("summary-pts-pill");
+const summaryRadarShape = document.getElementById("summary-radar-shape");
+const summaryHubPct = document.getElementById("summary-hub-pct");
 const statTotal = document.getElementById("stat-total");
 const statCorrect = document.getElementById("stat-correct");
 const statWrong = document.getElementById("stat-wrong");
 const statSkipped = document.getElementById("stat-skipped");
-const statMarks = document.getElementById("stat-marks");
-const reviewList = document.getElementById("review-list");
 
-const retryBtn = document.getElementById("retry-btn");
-const newStudentBtn = document.getElementById("new-student-btn");
+const tabButtons = document.querySelectorAll(".cosmic-tab-btn[data-tab]");
+const playAgainTab = document.getElementById("play-again-tab");
+const tabStandings = document.getElementById("tab-standings");
+const tabReview = document.getElementById("tab-review");
+const standingsList = document.getElementById("standings-list");
+const reviewList = document.getElementById("review-list");
 
 function showScreen(screen) {
   welcomeScreen.classList.add("hidden");
@@ -175,10 +208,10 @@ function showScreen(screen) {
   screen.classList.remove("hidden");
 }
 
-function formatTime(totalSeconds) {
-  const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
-  const secs = String(totalSeconds % 60).padStart(2, "0");
-  return `${mins}:${secs} remaining`;
+function formatTime(secs) {
+  const m = String(Math.floor(secs / 60)).padStart(2, "0");
+  const s = String(secs % 60).padStart(2, "0");
+  return `${m}:${s}`;
 }
 
 function stopTimer() {
@@ -191,16 +224,16 @@ function stopTimer() {
 function startTimer() {
   stopTimer();
   state.remainingSeconds = QUIZ_DURATION_SECONDS;
-  timerDisplay.classList.remove("timer-low");
+  timerPill.classList.remove("timer-low");
   timerText.textContent = formatTime(state.remainingSeconds);
 
   state.timerId = setInterval(() => {
     state.remainingSeconds -= 1;
     if (state.remainingSeconds <= 60) {
-      timerDisplay.classList.add("timer-low");
+      timerPill.classList.add("timer-low");
     }
     if (state.remainingSeconds <= 0) {
-      timerText.textContent = "00:00 remaining";
+      timerText.textContent = "00:00";
       stopTimer();
       finishQuiz();
       return;
@@ -212,88 +245,171 @@ function startTimer() {
 function startQuiz() {
   state.currentIndex = 0;
   state.questions = createInitialQuestionsState();
-
-  navStudentPill.textContent = `${state.name} (${state.rollNo})`;
-  navStudentPill.classList.remove("hidden");
-  exitQuizBtn.classList.remove("hidden");
-
+  studentChip.textContent = `${state.name} • ${state.rollNo}`;
   showScreen(quizScreen);
   startTimer();
-  renderCurrentQuestion();
+  renderAll();
 }
 
-function renderNavigator() {
-  navigatorGrid.innerHTML = "";
-  let answeredCount = 0;
-
-  state.questions.forEach((qState, idx) => {
-    if (qState.finalized && !qState.skipped) {
-      answeredCount += 1;
+function getTopicProgress(topic) {
+  let total = 0;
+  let done = 0;
+  QUIZ_DATA.forEach((item, idx) => {
+    if (item.topic === topic) {
+      total += 1;
+      const q = state.questions[idx];
+      if (q.finalized && !q.skipped) {
+        done += 1;
+      }
     }
+  });
+  return total === 0 ? 0 : done / total;
+}
+
+function updateStatsAndAchievements() {
+  let completed = 0;
+  let score = 0;
+  let streak = 0;
+  let maxStreak = 0;
+
+  state.questions.forEach((q) => {
+    if (q.finalized) {
+      completed += 1;
+    }
+    if (q.isCorrectFirstTry) {
+      score += 1;
+      streak += 1;
+      if (streak > maxStreak) maxStreak = streak;
+    } else if (q.finalized) {
+      streak = 0;
+    }
+  });
+
+  const pct = Math.round((completed / QUIZ_DATA.length) * 100);
+  topProgressPct.textContent = `${pct}%`;
+  hubProgressPct.textContent = `${pct}%`;
+  topProgressRing.style.background = `conic-gradient(#a855f7 ${pct * 3.6}deg, rgba(255,255,255,0.12) 0deg)`;
+  topProgressBar.style.width = `${pct}%`;
+  progressFraction.textContent = `${completed} / ${QUIZ_DATA.length} Questions`;
+  pointsBadge.textContent = `+${score * 10} pts`;
+
+  if (completed === 0) {
+    progressSubtext.textContent = "Pick a question to start!";
+  } else if (completed < 5) {
+    progressSubtext.textContent = "You're doing great! 💪";
+  } else if (completed < 10) {
+    progressSubtext.textContent = "More than halfway there! 🚀";
+  } else {
+    progressSubtext.textContent = "All questions completed! 🏆";
+  }
+
+  // Radar polygon (top: syntax, right: loops, bottom: oop, left: types)
+  const rMin = 14;
+  const rMax = 58;
+  const sTop = rMin + getTopicProgress("syntax") * (rMax - rMin);
+  const sRight = rMin + getTopicProgress("loops") * (rMax - rMin);
+  const sBottom = rMin + getTopicProgress("oop") * (rMax - rMin);
+  const sLeft = rMin + getTopicProgress("types") * (rMax - rMin);
+  radarShape.setAttribute(
+    "points",
+    `80,${80 - sTop} ${80 + sRight},80 80,${80 + sBottom} ${80 - sLeft},80`
+  );
+
+  achStart.classList.toggle("unlocked", completed >= 1);
+  achStreak.classList.toggle("unlocked", maxStreak >= 3);
+  achHalf.classList.toggle("unlocked", completed >= 5);
+  achMaster.classList.toggle("unlocked", completed === QUIZ_DATA.length);
+}
+
+function renderOrbitNodes() {
+  orbitNodes.innerHTML = "";
+  const size = orbitContainer.clientWidth || 340;
+  const cx = size / 2;
+  const cy = size / 2;
+  const radius = size / 2 - 26;
+
+  QUIZ_DATA.forEach((_, idx) => {
+    const qState = state.questions[idx];
+    // Start at bottom-left-ish and go clockwise like the reference ring
+    const angle = ((idx / QUIZ_DATA.length) * Math.PI * 2) - Math.PI * 0.85;
+    const x = cx + radius * Math.cos(angle);
+    const y = cy + radius * Math.sin(angle);
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "nav-num-btn";
-    btn.textContent = String(idx + 1);
-    btn.setAttribute("aria-label", `Go to question ${idx + 1}`);
+    btn.className = "orbit-node";
+    btn.style.left = `${x}px`;
+    btn.style.top = `${y}px`;
+    btn.setAttribute("aria-label", `Question ${idx + 1}`);
 
     if (idx === state.currentIndex) {
       btn.classList.add("current");
-    } else if (qState.finalized && !qState.skipped) {
-      btn.classList.add("answered");
-    } else if (qState.skipped) {
-      btn.classList.add("skipped");
+    } else if (qState.finalized) {
+      if (qState.skipped) {
+        btn.classList.add("skipped");
+      } else if (qState.isCorrectFirstTry || qState.retriedCorrect) {
+        btn.classList.add("answered-ok");
+      } else {
+        btn.classList.add("answered-bad");
+      }
     }
 
     if (qState.markedForReview) {
-      btn.classList.add("review");
+      btn.classList.add("review-marked");
+    }
+
+    const numSpan = document.createElement("span");
+    numSpan.textContent = String(idx + 1);
+    btn.appendChild(numSpan);
+
+    if (qState.isCorrectFirstTry) {
+      const stars = document.createElement("span");
+      stars.className = "node-stars";
+      stars.textContent = "⭐⭐";
+      btn.appendChild(stars);
+    } else if (qState.retriedCorrect) {
+      const stars = document.createElement("span");
+      stars.className = "node-stars";
+      stars.textContent = "⭐";
+      btn.appendChild(stars);
     }
 
     btn.addEventListener("click", () => {
       state.currentIndex = idx;
-      renderCurrentQuestion();
+      renderAll();
     });
 
-    navigatorGrid.appendChild(btn);
+    orbitNodes.appendChild(btn);
   });
-
-  answeredCountText.textContent = `${answeredCount} of ${QUIZ_DATA.length} answered`;
-  progressFill.style.width = `${(answeredCount / QUIZ_DATA.length) * 100}%`;
 }
 
-function renderCurrentQuestion() {
+function renderActiveQuestion() {
   const idx = state.currentIndex;
   const item = QUIZ_DATA[idx];
   const qState = state.questions[idx];
-  const total = QUIZ_DATA.length;
 
-  const numStr = String(idx + 1).padStart(2, "0");
-  questionCounter.textContent = `QUESTION ${numStr} / ${total}`;
+  questionBadge.textContent = `Question ${idx + 1}`;
   questionText.textContent = item.question;
 
   markReviewBtn.classList.toggle("marked", qState.markedForReview);
   markReviewBtn.setAttribute("aria-pressed", String(qState.markedForReview));
 
-  // Options 2x2 grid
   optionsList.innerHTML = "";
   item.options.forEach((opt) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "option-card";
+    btn.className = "cosmic-opt-btn";
     btn.dataset.key = opt.key;
 
-    const radio = document.createElement("span");
-    radio.className = "option-radio";
+    const keyPill = document.createElement("span");
+    keyPill.className = "opt-key-pill";
+    keyPill.textContent = opt.key;
 
-    const label = document.createElement("span");
-    const prefix = document.createElement("span");
-    prefix.className = "option-prefix";
-    prefix.textContent = `${opt.key}.`;
-    label.appendChild(prefix);
-    label.appendChild(document.createTextNode(` ${opt.text}`));
+    const textSpan = document.createElement("span");
+    textSpan.textContent = opt.text;
 
-    btn.appendChild(radio);
-    btn.appendChild(label);
+    btn.appendChild(keyPill);
+    btn.appendChild(textSpan);
 
     if (qState.finalized) {
       btn.disabled = true;
@@ -314,35 +430,40 @@ function renderCurrentQuestion() {
     optionsList.appendChild(btn);
   });
 
-  // Feedback banner state
   if (qState.finalized) {
     if (qState.skipped) {
-      feedbackBanner.className = "feedback-banner wrong";
-      feedbackBanner.textContent = "Question skipped. You can review the correct answer at the end.";
+      feedbackBanner.className = "cosmic-feedback wrong";
+      feedbackBanner.textContent = "Question skipped. Check Summary at the end for the answer.";
     } else if (qState.isCorrectFirstTry) {
-      feedbackBanner.className = "feedback-banner correct";
-      feedbackBanner.textContent = "Correct answer!";
+      feedbackBanner.className = "cosmic-feedback correct";
+      feedbackBanner.textContent = "Correct answer! (+10 points)";
     } else if (qState.retriedCorrect) {
-      feedbackBanner.className = "feedback-banner correct";
-      feedbackBanner.textContent =
-        "Correct on retry! (Only first-attempt answers earn marks)";
+      feedbackBanner.className = "cosmic-feedback correct";
+      feedbackBanner.textContent = "Correct on retry! (Only first-attempt answers earn points)";
     } else {
-      feedbackBanner.className = "feedback-banner wrong";
+      feedbackBanner.className = "cosmic-feedback wrong";
       feedbackBanner.textContent = `Wrong answer! Correct answer: ${item.correct}`;
     }
   } else if (qState.attempts === 1) {
-    feedbackBanner.className = "feedback-banner wrong";
+    feedbackBanner.className = "cosmic-feedback wrong";
     feedbackBanner.textContent = "Wrong answer! Please try again.";
   } else {
-    feedbackBanner.className = "feedback-banner hidden";
+    feedbackBanner.className = "cosmic-feedback hidden";
     feedbackBanner.textContent = "";
   }
 
   prevBtn.disabled = idx === 0;
   skipBtn.classList.toggle("hidden", qState.finalized);
-  nextBtn.textContent = idx === total - 1 ? "Finish quiz" : "Next question";
+  nextBtn.innerHTML =
+    idx === QUIZ_DATA.length - 1
+      ? `Finish <span>&rsaquo;</span>`
+      : `Continue <span>&rsaquo;</span>`;
+}
 
-  renderNavigator();
+function renderAll() {
+  updateStatsAndAchievements();
+  renderOrbitNodes();
+  renderActiveQuestion();
 }
 
 function handleAnswer(selectedKey) {
@@ -356,14 +477,12 @@ function handleAnswer(selectedKey) {
   qState.skipped = false;
   const isCorrect = selectedKey === item.correct;
 
-  // First wrong attempt: let user retry without revealing the correct answer
   if (!isCorrect && qState.attempts === 1) {
     qState.wrongChoices.push(selectedKey);
-    renderCurrentQuestion();
+    renderAll();
     return;
   }
 
-  // Finalize on correct answer (1st or 2nd try) or 2nd wrong attempt
   qState.finalized = true;
   qState.selected = selectedKey;
   if (isCorrect) {
@@ -373,7 +492,7 @@ function handleAnswer(selectedKey) {
     qState.wrongChoices.push(selectedKey);
   }
 
-  renderCurrentQuestion();
+  renderAll();
 }
 
 function skipQuestion() {
@@ -387,10 +506,17 @@ function skipQuestion() {
 
   if (idx < QUIZ_DATA.length - 1) {
     state.currentIndex += 1;
-    renderCurrentQuestion();
+    renderAll();
   } else {
     finishQuiz();
   }
+}
+
+function ordinal(n) {
+  if (n === 1) return "1st";
+  if (n === 2) return "2nd";
+  if (n === 3) return "3rd";
+  return `${n}th`;
 }
 
 function finishQuiz() {
@@ -398,8 +524,8 @@ function finishQuiz() {
 
   const total = QUIZ_DATA.length;
   let score = 0;
-  let skippedCount = 0;
   let wrongCount = 0;
+  let skippedCount = 0;
 
   state.questions.forEach((qState) => {
     if (qState.isCorrectFirstTry) {
@@ -411,70 +537,157 @@ function finishQuiz() {
     }
   });
 
+  const points = score * 10;
   const percentage = Math.round((score / total) * 100);
-  resultPercentage.textContent = `${percentage}%`;
-  scoreRing.style.background = `conic-gradient(var(--primary) ${
-    percentage * 3.6
-  }deg, #e5e7eb 0deg)`;
 
-  resultStudentLine.textContent = `Student: ${state.name} • Registration No: ${state.rollNo}`;
-  statTotal.textContent = String(total);
-  statCorrect.textContent = String(score);
-  statWrong.textContent = String(wrongCount);
-  statSkipped.textContent = String(skippedCount);
-  statMarks.textContent = `${score}/${total}`;
+  summaryHeading.textContent =
+    percentage >= 70 ? "Congratulations!" : percentage >= 40 ? "Good Effort!" : "Keep Practicing!";
+  summaryPoints.textContent = `You've scored +${points} points (${score}/${total} first-try correct)`;
+  summaryStudent.textContent = `${state.name} • ${state.rollNo}`;
 
+  summaryPct.textContent = `${percentage}%`;
+  summaryHubPct.textContent = `${percentage}%`;
+  summaryRing.style.background = `conic-gradient(#a855f7 ${percentage * 3.6}deg, rgba(255,255,255,0.12) 0deg)`;
+  summaryBar.style.width = `${percentage}%`;
+  summaryPtsPill.textContent = `+${points} pts`;
+
+  const rMin = 14;
+  const rMax = 58;
+  const sTop = rMin + getTopicProgress("syntax") * (rMax - rMin);
+  const sRight = rMin + getTopicProgress("loops") * (rMax - rMin);
+  const sBottom = rMin + getTopicProgress("oop") * (rMax - rMin);
+  const sLeft = rMin + getTopicProgress("types") * (rMax - rMin);
+  summaryRadarShape.setAttribute(
+    "points",
+    `80,${80 - sTop} ${80 + sRight},80 80,${80 + sBottom} ${80 - sLeft},80`
+  );
+
+  statTotal.textContent = String(total).padStart(2, "0");
+  statCorrect.textContent = String(score).padStart(2, "0");
+  statWrong.textContent = String(wrongCount).padStart(2, "0");
+  statSkipped.textContent = String(skippedCount).padStart(2, "0");
+
+  // Standings Leaderboard
+  const peers = [
+    { name: "Emili Williamson", pct: 80, bg: "#ddd6fe" },
+    { name: "Kelin Harward", pct: 70, bg: "#fed7aa" },
+    { name: "James Haydon", pct: 70, bg: "#bbf7d0" },
+    { name: "Jessica Taylor", pct: 60, bg: "#bfdbfe" },
+    { name: `${state.name} (You)`, pct: percentage, bg: "#fbcfe8", isUser: true },
+  ].sort((a, b) => b.pct - a.pct);
+
+  standingsList.innerHTML = "";
+  peers.forEach((p, idx) => {
+    const li = document.createElement("li");
+    li.className = "standing-row";
+    if (idx === 0) li.classList.add("is-top");
+    if (p.isUser) li.classList.add("is-user");
+
+    const rankSpan = document.createElement("span");
+    rankSpan.className = "rank-num";
+    rankSpan.textContent = ordinal(idx + 1);
+
+    const playerDiv = document.createElement("div");
+    playerDiv.className = "player-cell";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar-badge";
+    avatar.style.background = p.bg;
+    avatar.textContent = p.name.charAt(0).toUpperCase();
+    if (idx === 0) {
+      const crown = document.createElement("span");
+      crown.className = "avatar-crown";
+      crown.textContent = "👑";
+      avatar.appendChild(crown);
+    }
+
+    const info = document.createElement("div");
+    const nameDiv = document.createElement("div");
+    nameDiv.className = "player-name";
+    nameDiv.textContent = p.name;
+    info.appendChild(nameDiv);
+
+    if (idx === 0) {
+      const subDiv = document.createElement("div");
+      subDiv.className = "player-sub";
+      subDiv.textContent = `Won 🪙 ${Math.max(50, p.pct)}`;
+      info.appendChild(subDiv);
+    }
+
+    playerDiv.appendChild(avatar);
+    playerDiv.appendChild(info);
+
+    const pctSpan = document.createElement("span");
+    pctSpan.className = "pct-cell";
+    pctSpan.textContent = `${p.pct}%`;
+
+    li.appendChild(rankSpan);
+    li.appendChild(playerDiv);
+    li.appendChild(pctSpan);
+    standingsList.appendChild(li);
+  });
+
+  // Review Tab
   reviewList.innerHTML = "";
   QUIZ_DATA.forEach((item, idx) => {
     const qState = state.questions[idx];
-    const li = document.createElement("li");
-    li.className = "review-item";
-
-    const qDiv = document.createElement("div");
-    qDiv.className = "review-q";
-    qDiv.textContent = `${idx + 1}. ${item.question}`;
-
-    const metaDiv = document.createElement("div");
-    metaDiv.className = "review-meta";
-
-    const statusSpan = document.createElement("span");
     const isUnanswered = qState.skipped || !qState.finalized;
 
+    const li = document.createElement("li");
+    li.className = "review-card-item";
+
+    const title = document.createElement("div");
+    title.className = "review-q-title";
+    title.textContent = `${idx + 1}. ${item.question}`;
+
+    const meta = document.createElement("div");
+    meta.className = "review-q-meta";
+
+    const status = document.createElement("span");
     if (isUnanswered) {
-      statusSpan.className = "review-badge-skip";
-      statusSpan.textContent = "Skipped";
+      status.className = "badge-skip";
+      status.textContent = "Skipped";
     } else if (qState.isCorrectFirstTry) {
-      statusSpan.className = "review-badge-ok";
-      statusSpan.textContent = "Correct";
+      status.className = "badge-ok";
+      status.textContent = "Correct";
     } else if (qState.retriedCorrect) {
-      statusSpan.className = "review-badge-ok";
-      statusSpan.textContent = "Correct (Retry)";
+      status.className = "badge-ok";
+      status.textContent = "Correct (Retry)";
     } else {
-      statusSpan.className = "review-badge-bad";
-      statusSpan.textContent = "Wrong";
+      status.className = "badge-bad";
+      status.textContent = "Wrong";
     }
 
-    const yourSpan = document.createElement("span");
-    yourSpan.textContent = isUnanswered
-      ? "No answer selected"
-      : `Your answer: ${qState.selected}`;
+    const yours = document.createElement("span");
+    yours.textContent = isUnanswered ? "No answer selected" : `Your answer: ${qState.selected}`;
 
-    const correctSpan = document.createElement("span");
-    correctSpan.textContent = `Correct answer: ${item.correct}`;
+    meta.appendChild(status);
+    meta.appendChild(yours);
 
-    metaDiv.appendChild(statusSpan);
-    metaDiv.appendChild(yourSpan);
     if (!qState.isCorrectFirstTry) {
-      metaDiv.appendChild(correctSpan);
+      const right = document.createElement("span");
+      right.textContent = `Correct answer: ${item.correct}`;
+      meta.appendChild(right);
     }
 
-    li.appendChild(qDiv);
-    li.appendChild(metaDiv);
+    li.appendChild(title);
+    li.appendChild(meta);
     reviewList.appendChild(li);
   });
 
-  exitQuizBtn.classList.add("hidden");
+  // Default to Standings tab
+  switchSummaryTab("standings");
   showScreen(resultScreen);
+}
+
+function switchSummaryTab(tabName) {
+  tabButtons.forEach((btn) => {
+    const isActive = btn.dataset.tab === tabName;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+  tabStandings.classList.toggle("hidden", tabName !== "standings");
+  tabReview.classList.toggle("hidden", tabName !== "review");
 }
 
 // Event Listeners
@@ -498,13 +711,13 @@ startForm.addEventListener("submit", (e) => {
 markReviewBtn.addEventListener("click", () => {
   const qState = state.questions[state.currentIndex];
   qState.markedForReview = !qState.markedForReview;
-  renderCurrentQuestion();
+  renderAll();
 });
 
 prevBtn.addEventListener("click", () => {
   if (state.currentIndex > 0) {
     state.currentIndex -= 1;
-    renderCurrentQuestion();
+    renderAll();
   }
 });
 
@@ -513,7 +726,7 @@ skipBtn.addEventListener("click", skipQuestion);
 nextBtn.addEventListener("click", () => {
   if (state.currentIndex < QUIZ_DATA.length - 1) {
     state.currentIndex += 1;
-    renderCurrentQuestion();
+    renderAll();
   } else {
     finishQuiz();
   }
@@ -523,23 +736,26 @@ finishQuizBtn.addEventListener("click", finishQuiz);
 
 exitQuizBtn.addEventListener("click", () => {
   stopTimer();
-  exitQuizBtn.classList.add("hidden");
-  navStudentPill.classList.add("hidden");
   showScreen(welcomeScreen);
 });
 
-retryBtn.addEventListener("click", () => {
+homeBtn.addEventListener("click", () => {
+  stopTimer();
+  showScreen(welcomeScreen);
+});
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => switchSummaryTab(btn.dataset.tab));
+});
+
+playAgainTab.addEventListener("click", () => {
   startQuiz();
 });
 
-newStudentBtn.addEventListener("click", () => {
-  stopTimer();
-  exitQuizBtn.classList.add("hidden");
-  navStudentPill.classList.add("hidden");
-  studentNameInput.value = "";
-  rollNoInput.value = "";
-  showScreen(welcomeScreen);
-  studentNameInput.focus();
+window.addEventListener("resize", () => {
+  if (!quizScreen.classList.contains("hidden")) {
+    renderOrbitNodes();
+  }
 });
 
 document.addEventListener("keydown", (e) => {
@@ -553,7 +769,7 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     if (state.currentIndex < QUIZ_DATA.length - 1) {
       state.currentIndex += 1;
-      renderCurrentQuestion();
+      renderAll();
     } else {
       finishQuiz();
     }
